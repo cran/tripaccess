@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>person</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">person</h1>
+
+
+
+<div id="setup" class="section level2">
+<h2>Setup</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">library</span>(tripaccess)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div>
+</div>
+<div id="exploratory-data-analysis-example" class="section level2">
+<h2>Exploratory Data Analysis Example</h2>
+<p>This example uses the <code>person</code> dataset to explore public
+transit use by travel disability status. The main question is whether
+individuals who have a travel disability report using public transit in
+the last month at different rates than individuals who do not have a
+travel disability.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co">#&gt; Create readable labels for travel disability status and public transit use</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>person_transit <span class="ot">&lt;-</span> person <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>    <span class="at">travel_disability_group =</span> <span class="fu">case_when</span>(</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>      travel_disability <span class="sc">==</span> <span class="st">&quot;No_disability&quot;</span> <span class="sc">~</span> <span class="st">&quot;No Travel Disability&quot;</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">&quot;Travel Disability&quot;</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>    ),</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>    <span class="at">public_transit_status =</span> <span class="fu">case_when</span>(</span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>      count_of_public_transit_usage <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">&quot;Used Public Transit&quot;</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">&quot;Did Not Use Public Transit&quot;</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>    )</span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a>  )</span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt; Sort labels</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a>person_transit<span class="sc">$</span>travel_disability_sort_val <span class="ot">&lt;-</span> <span class="fu">factor</span>(person_transit<span class="sc">$</span>travel_disability_group, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;No Travel Disability&quot;</span>, <span class="st">&quot;Travel Disability&quot;</span>))</span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a>person_transit<span class="sc">$</span>public_transit_sort_val <span class="ot">&lt;-</span> <span class="fu">factor</span>(person_transit<span class="sc">$</span>public_transit_status, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;Did Not Use Public Transit&quot;</span>, <span class="st">&quot;Used Public Transit&quot;</span>))</span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt; Summary statistics of public transit use by travel disability status</span></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a>transit_summary <span class="ot">&lt;-</span> person_transit <span class="sc">|&gt;</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a>  <span class="fu">group_by</span>(travel_disability_sort_val) <span class="sc">|&gt;</span></span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a>    <span class="at">people =</span> <span class="fu">n</span>(),</span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a>    <span class="at">public_transit_users =</span> <span class="fu">sum</span>(count_of_public_transit_usage <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a>    <span class="at">public_transit_use_prop =</span> <span class="fu">mean</span>(count_of_public_transit_usage <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a>    <span class="at">public_transit_usage_median =</span> <span class="fu">median</span>(count_of_public_transit_usage),</span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a>    <span class="at">public_transit_usage_mean =</span> <span class="fu">mean</span>(count_of_public_transit_usage),</span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a>    <span class="at">public_transit_usage_sd =</span> <span class="fu">sd</span>(count_of_public_transit_usage)</span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a>  )</span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a></span>
+<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a>transit_summary</span>
+<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 7</span></span>
+<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a><span class="co">#&gt;   travel_disability_sort_val people public_transit_users public_transit_use_prop</span></span>
+<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a><span class="co">#&gt;   &lt;fct&gt;                       &lt;int&gt;                &lt;int&gt;                   &lt;dbl&gt;</span></span>
+<span id="cb3-34"><a href="#cb3-34" tabindex="-1"></a><span class="co">#&gt; 1 No Travel Disability        92897                12190                   0.131</span></span>
+<span id="cb3-35"><a href="#cb3-35" tabindex="-1"></a><span class="co">#&gt; 2 Travel Disability            6667                 1213                   0.182</span></span>
+<span id="cb3-36"><a href="#cb3-36" tabindex="-1"></a><span class="co">#&gt; # ℹ 3 more variables: public_transit_usage_median &lt;dbl&gt;,</span></span>
+<span id="cb3-37"><a href="#cb3-37" tabindex="-1"></a><span class="co">#&gt; #   public_transit_usage_mean &lt;dbl&gt;, public_transit_usage_sd &lt;dbl&gt;</span></span>
+<span id="cb3-38"><a href="#cb3-38" tabindex="-1"></a></span>
+<span id="cb3-39"><a href="#cb3-39" tabindex="-1"></a><span class="co">#&gt; Plot Public Transit Use by Travel Disability Status</span></span>
+<span id="cb3-40"><a href="#cb3-40" tabindex="-1"></a>person_transit <span class="sc">|&gt;</span></span>
+<span id="cb3-41"><a href="#cb3-41" tabindex="-1"></a>  <span class="fu">count</span>(travel_disability_sort_val, public_transit_sort_val) <span class="sc">|&gt;</span></span>
+<span id="cb3-42"><a href="#cb3-42" tabindex="-1"></a>  <span class="fu">group_by</span>(travel_disability_sort_val) <span class="sc">|&gt;</span></span>
+<span id="cb3-43"><a href="#cb3-43" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">public_transit_use_prop =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb3-44"><a href="#cb3-44" tabindex="-1"></a>  <span class="fu">filter</span>(public_transit_sort_val <span class="sc">==</span> <span class="st">&quot;Used Public Transit&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-45"><a href="#cb3-45" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> travel_disability_sort_val,</span>
+<span id="cb3-46"><a href="#cb3-46" tabindex="-1"></a>             <span class="at">y =</span> public_transit_use_prop,</span>
+<span id="cb3-47"><a href="#cb3-47" tabindex="-1"></a>             <span class="at">fill =</span> travel_disability_sort_val)) <span class="sc">+</span></span>
+<span id="cb3-48"><a href="#cb3-48" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.65</span>) <span class="sc">+</span></span>
+<span id="cb3-49"><a href="#cb3-49" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> <span class="cf">function</span>(x) <span class="fu">paste0</span>(<span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> x), <span class="st">&quot;%&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb3-50"><a href="#cb3-50" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Public Transit Use by Travel Disability Status&quot;</span>,</span>
+<span id="cb3-51"><a href="#cb3-51" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Travel Disability Status&quot;</span>,</span>
+<span id="cb3-52"><a href="#cb3-52" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Percent Who Used Public Transit&quot;</span>,</span>
+<span id="cb3-53"><a href="#cb3-53" tabindex="-1"></a>       <span class="at">fill =</span> <span class="st">&quot;Travel Disability Status&quot;</span>) <span class="sc">+</span></span>
+<span id="cb3-54"><a href="#cb3-54" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb3-55"><a href="#cb3-55" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">5</span>),</span>
+<span id="cb3-56"><a href="#cb3-56" tabindex="-1"></a>        <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">5</span>),</span>
+<span id="cb3-57"><a href="#cb3-57" tabindex="-1"></a>        <span class="at">title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">5</span>),</span>
+<span id="cb3-58"><a href="#cb3-58" tabindex="-1"></a>        <span class="at">legend.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">4</span>),</span>
+<span id="cb3-59"><a href="#cb3-59" tabindex="-1"></a>        <span class="at">legend.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">4</span>))</span></code></pre></div>
+<p><img role="img" aria-label src="data:image/png;base64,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XNMlP8pHzgjk2z+fJu0m1Pz2229pN8/nsssus+uuu84uueSSnJEO6VXLly+3u+66yx577DE7+eST06oUjM5msKtCeAmkpQVUunTptCPKVAxGA0fPYUu7TCYhQ+vXrzfKzvitvFb2JOBUlDEE1AcUA0S7IiACqSMgATpI1szQT7cJsgeZ9UCnYflQ9ui5eoEi1MUiEEUgLfuAovKnTREQgVxMQBZQLq5cFU0E0p1AWnZCHwy0X375xfA7xN+mTZvc6/HixYsfcClvcXir5oVTTz3VPIdp3rF4n7yC37p1a6QJ9tVXX9lff/3lfOSceOKJ7jX1H3/8YUcffXSWUeERsmLFihEfNitXrrRixYoZrknwm3T88cdn8CCQZUSZfIG3gQULFkS+gUNO3liRx0qVKrl4KM/SpUvdW6YTTjjBlTW2DJEEozYoF2Uh8PqeePikCQd3XufntaEMUXi0GUMgtBbQBx98YE899ZQrzpdffululpiyuV3Gsfz55582duxYd4N7ow68T8/fTWbXesfWrVtns2bN8nZt9OjRhqOuefPm2QsvvOC2t23bFkkvcuL+DS+dcePGufS977gxuZ4blu2vv/7aOW3zvs/uJy5KYYIwI0gEL+3YbfdlJv9g5F373Xff2fz5853wPv3007Zs2TLH0Yszmlv09ttvvx1JF0Zw4RguWBHt5557LpOUdSivEgitBUSFYVFMnTo1YlVMnjzZ1q5d6wThpptucnWKhULn8TfffGNnnnmmu+G5oS644ALDFzXWAtYNn/gs4jye0jz9uYEYa1KrVq0Mvw/Oxbkaf7169XIeA7GKEBRuuC1btljLli1t0qRJzh3tRRdd5K5/5ZVXnO/rW265xT755BM76aST3HG2ySMDMBcuXGh33HGHvfnmm9aiRYuDevXNWBjK9uOPP1rdunWdBYIwImzkEV/cWHEXXnihffbZZ3b77bcbDK688konzAwvgEdsIH/NmjVz1tQbb7zhLJiqVavak08+6RzN1atXzwkTooVA9evXzxCuESNGOHatWrUyuBC+//57K1WqlOM7ffp056CuU6dONnToULv11ltjk9Z+HiEQWguI+rn44ott9uzZrgnGPj/yrl27GuOI8MCYWeBp3ahRIycQ3ED4KVqzZo3hRA13sV988YVVq1bNxcv1WD7eUz+z+GhWYH1wE9KkorlH/DTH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" alt width="70%" /></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt; Test whether public transit use differs by travel disability status</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="fu">prop.test</span>(</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>  <span class="at">x =</span> transit_summary<span class="sc">$</span>public_transit_users,</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>  <span class="at">n =</span> transit_summary<span class="sc">$</span>people</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>)</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt;  2-sample test for equality of proportions with continuity correction</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt; data:  transit_summary$public_transit_users out of transit_summary$people</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; X-squared = 136.93, df = 1, p-value &lt; 2.2e-16</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; alternative hypothesis: two.sided</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; 95 percent confidence interval:</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt;  -0.06031243 -0.04112818</span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; sample estimates:</span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt;    prop 1    prop 2 </span></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt; 0.1312206 0.1819409</span></span></code></pre></div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

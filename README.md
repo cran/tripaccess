@@ -5,16 +5,18 @@
 
 <!-- badges: start -->
 
+[![R-CMD-check](https://github.com/scao53/tripaccess/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/scao53/tripaccess/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-This data package contains four subsets `tripaccess`, `person`, `house`,
-and `trip`, constructed from the [National Household Travel Survey
-(NHTS)](https://nhts.ornl.gov/) 2017 person, house, and trip files. It
-includes personal trips, mobility, demographic, and household
-information. It is suitable for data visualization, data wrangling,
-joining datasets, exploratory data analysis (EDA), group comparisons,
-simple linear regression, categorical data analysis, and data ethics
-discussion in data science and statistics classes.
+This data package contains four datasets `tripaccess`, `person`,
+`house`, and `trip`, constructed from the [National Household Travel
+Survey (NHTS)](https://nhts.ornl.gov/) 2017 person, house, and trip
+files (Federal Highway Administration, 2017). It includes personal
+trips, mobility, demographic, and household information. It is suitable
+for data visualization, data wrangling, joining datasets, exploratory
+data analysis (EDA), group comparisons, simple linear regression,
+categorical data analysis, and data ethics discussion in data science
+and statistics classes.
 
 ## Disability Inclusion Orientation
 
@@ -68,7 +70,9 @@ library(tripaccess)
 - `tripaccess`: tripaccess, constructed from the NHTS 2017 person and
   trip files, includes disability and other demographic as well as
   mobility and trip categorical and numeric variables. It has 86,521
-  rows (each row is a person, filtered to age 18-61) and 40 columns. It
+  rows (each row is a person, filtered to age 18-61) and 41 columns. It
+  includes person weights that can be used for person-level estimates,
+  e.g., workers by gender, drivers by annual miles estimated, etc. It
   can be used for advanced exercises, e.g., data visualization, single
   table data wrangling, EDA, group comparisons, and categorical data
   analysis.
@@ -96,11 +100,12 @@ library(tripaccess)
 ## Data Relationships
 
 The `person`, `house`, and `trip` datasets can be used together for
-joining data. The top of each table shows the dataset name. The
-grey-shaded variables are primary keys while the others are foreign
-keys. The arrows show how the datasets are connected.
+joining data. The diagram below shows how these three datasets can be
+joined by different key variables. The top of each table shows the
+dataset name. The grey-shaded variables are primary keys while the
+others are foreign keys. The arrows show how the datasets are connected.
 
-<img src="man/figures/datarelationships.png" align="center"/>
+<img src="man/figures/datarelationships.png" alt="The diagram shows how the `person`, `house`, and `trip` datasets can be joined by different key variables. The top of each table shows the dataset name. The grey-shaded variables are primary keys while the others are foreign keys. The arrows show how the datasets are connected. In the person table, the primary key is person_id and the foreign key is household_id. In the house table, the primary key is household_id. In the trip table, the foreign keys are person_id and household_id. The person and trip tables are connected by person_id and household_id. The house and person tables are connected by household_id. The house and trip tables are connected by household_id." align="center"/>
 
 - Use `person_id` and `household_id` to join the `person` dataset and
   the `trip` dataset.
@@ -175,13 +180,29 @@ ggplot(data = house_with_vehicles,
    theme_bw()
 ```
 
-<img src="man/figures/houseplot.png" align="center"/>
+<img src="man/figures/houseplot.png" alt="This scatter graph is titled
+Household Vehicles by Number of Drivers.
+The x / horizontal axis is titled ‘Number of Drivers in Household’ and its origin is 0.0 and the labels on the x axis are given 2.5, 5.0, and 7.5. The y / vertical axis
+is titled ‘Number of Household Vehicles’ and its origin is 0.0 and the labels on the y axis are given 2.5, 5.0, 7.5, 10.0, and 12.5.
+The points show a strong positive relationship between the number of drivers in household and the number of household vehicles and most households have lower numbers of drivers and vehicles. There is a trend line upward to the right in the graph." align="center"/>
 
 For more example usage of the `tripaccess`, `person`, `house`, and
 `trip` datasets, please view the
 [vignette](https://github.com/scao53/tripaccess/tree/master/vignettes).
 
+## Disclaimer
+
+The `person`, `house`, and `trip` datasets are subsets of the NHTS data
+and unweighted. The results of your analyses cannot be generalized
+beyond the samples collected in these datasets. The `tripaccess`
+dataset, as a subset of the NHTS data, includes person weights that can
+be used for person-level estimates.
+
 ## References
+
+Federal Highway Administration. (2017). 2017 National Household Travel
+Survey, U.S. Department of Transportation, Washington, DC. Available
+online: <https://nhts.ornl.gov>.
 
 Levine, K., & Karner, A. (2023). Approaching accessibility: Four
 opportunities to address the needs of disabled people in transportation
